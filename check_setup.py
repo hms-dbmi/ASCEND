@@ -15,6 +15,8 @@ REQUIRED_FILES = [
     "ENS_ID2Gene_ID.txt.gz",
     "BY_GENE_MR_5.txt.gz",
     "muttargs5_noOL_RQC_format.txt.gz",
+    "coding_positions_by_gene.tsv.gz",
+    "synonymous_counts_by_MR.tsv",
 ]
 
 REQUIRED_PACKAGES = [
@@ -35,7 +37,6 @@ def human_size(n_bytes):
 
 def main():
     failed = False
-
     print("ASCEND setup check")
     print()
 
@@ -46,8 +47,8 @@ def main():
         failed = True
     else:
         print("  OK")
-    print()
 
+    print()
     print("Python packages:")
     for pkg in REQUIRED_PACKAGES:
         try:
@@ -57,8 +58,8 @@ def main():
         except ImportError:
             print(f"  {pkg}: MISSING")
             failed = True
-    print()
 
+    print()
     print(f"Reference files in {DATA_DIR}:")
     for filename in REQUIRED_FILES:
         path = DATA_DIR / filename
@@ -67,8 +68,8 @@ def main():
         else:
             print(f"  {filename}: MISSING")
             failed = True
-    print()
 
+    print()
     if failed:
         print("Setup check failed. Install missing packages and/or download the ASCEND reference files.")
         sys.exit(1)
