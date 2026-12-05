@@ -6,42 +6,6 @@ ASCEND supports both single-cohort analyses and meta-analysis of multiple cohort
 
 ASCEND-Diag, a companion tool for estimating variant-level diagnostic causal probabilities, is described separately in [diag/README.md](diag/README.md).
 
-## Repository structure
-
-```text
-ASCEND/
-  README.md
-  LICENSE
-  requirements.txt
-  check_setup.py
-
-  data/
-    README.md
-    # Reference files downloaded separately
-
-  src/
-    ASCEND_main.py             # End-to-end gene association pipeline
-    preprocess.py              # Variant-level preprocessing
-    python2and3_preprocess.py  # Standalone Python 2.7/3 preprocessing
-    reference.py               # Reference annotation of summary statistics
-    statistics.py              # Component association tests
-    combine.py                 # P-value combination
-    fdr.py                     # Weighted and censored weighted BH
-    synonymous_qc.py           # Gene-level synonymous variant QC
-    synonymous_recurrence.py   # Allele-level synonymous recurrence QC
-    subtract_variants.py       # Auxiliary variant-list subtraction utility
-
-  diag/
-    ASCEND_Diag.py
-    README.md
-    # ASCEND-Diag reference cohort files
-
-  example/
-    test_vars.vcf.gz
-    lazy-test.sh
-    README.md
-```
-
 ## Installation
 
 ASCEND requires Python 3.10 or later and NumPy, SciPy and pandas. To obtain the code, download the repository from GitHub or clone it:
@@ -73,8 +37,6 @@ The standalone `src/python2and3_preprocess.py` script requires only the Python s
 Large reference files are distributed separately through Zenodo and are not included in this GitHub repository. The existing ASCEND data archive (`ASCEND_data_dir.zip`) is available at:
 
 https://doi.org/10.5281/zenodo.21249781
-
-**Reference-data update:** The updated reference archive for the revised implementation is pending. The link above refers to the previously released archive; additional files are required for the new frameshift and synonymous recurrence functionality.
 
 Download the archive and unpack it into the repository root:
 
