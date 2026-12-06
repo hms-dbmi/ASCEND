@@ -16,7 +16,6 @@ REQUIRED_FILES = [
     "BY_GENE_MR_5.txt.gz",
     "muttargs5_noOL_RQC_format.txt.gz",
     "coding_positions_by_gene.tsv.gz",
-    "synonymous_counts_by_MR.tsv",
 ]
 
 REQUIRED_PACKAGES = [
