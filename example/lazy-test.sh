@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Run the ASCEND gene-discovery example using two small variant cohorts.
-set -euo pipefail
 
 # Resolve paths relative to this script, regardless of the working directory.
 EXAMPLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
