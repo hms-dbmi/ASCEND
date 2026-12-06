@@ -4,7 +4,7 @@
 
 ASCEND supports both single-cohort analyses and meta-analysis of multiple cohorts using shareable gene-level summary statistics. Variant-level data can be processed locally, allowing cohorts to contribute to a meta-analysis without sharing individual-level genotypes or complete variant lists. A standalone, dependency-free Python 2.7/3 preprocessor is provided for this purpose.
 
-ASCEND-Diag, a companion tool for estimating variant-level diagnostic causal probabilities, is described separately in [diag/README.md](diag/README.md).
+**ASCEND-Diag** is a companion tool for estimating variant-level diagnostic causal probabilities (DCPs) using disease-specific reference cohorts, gene-level enrichment and variant-level annotations. Its implementation and usage are described in [diag/README.md](diag/README.md).
 
 ## Installation
 
@@ -34,9 +34,7 @@ The standalone `src/python2and3_preprocess.py` script requires only the Python s
 
 ## Reference data
 
-Large reference files are distributed separately through Zenodo and are not included in this GitHub repository. The existing ASCEND data archive (`ASCEND_data_dir.zip`) is available at:
-
-https://doi.org/10.5281/zenodo.21249781
+Large reference files for the gene-discovery pipeline are distributed separately through [Zenodo][zenodo]. Download `ASCEND_data_dir.zip` from the version corresponding to this software release. The revised archive includes the updated gene-level FDR weights and coding-position counts needed for frameshift indel analysis.
 
 Download the archive and unpack it into the repository root:
 
@@ -57,7 +55,7 @@ The main pipeline uses the following reference files in `data/`:
 | `dominant_genes_ENS.txt` | Ensembl IDs used to annotate dominant disease genes |
 | `coding_positions_by_gene.tsv.gz` | Gene-level coding-position counts (`ENS_ID`, `posN`); required for frameshift indel analysis |
 
-The standalone synonymous recurrence analysis additionally requires a synonymous mutation-rate count table (e.g. `synonymous_counts_by_MR.tsv`; see below).
+The standalone synonymous allele recurrence analysis additionally requires a synonymous mutation-rate count table (e.g. `synonymous_counts_by_MR.tsv`; see below). This is an optional reference for that analysis, not a requirement of the core gene-discovery pipeline.
 
 By default, `ASCEND_main.py` looks for reference files in `../data` relative to the script itself. Use `--data_dir` to specify an alternative directory, or the individual reference-file options shown by `--advanced-help`.
 
@@ -329,7 +327,7 @@ The script operates on exact chromosome-position-reference-alternate identity. I
 
 ## Example
 
-A small example dataset and example execution script are provided in [example/](example/). The setup checker and example script from the previous release can be invoked with:
+Two example VCF-like datasets (`test_vars1.vcf.gz` and `test_vars2.vcf.gz`), each containing 1,000 randomly selected variants including indels, are provided in [example/](example/). To check the installation and run the example workflow:
 
 ```bash
 python check_setup.py
@@ -337,19 +335,47 @@ cd example
 bash lazy-test.sh
 ```
 
-The example script and setup checker will be updated alongside the reference-data release. The commands in the Quick start section describe the current gene-discovery interface.
+The example demonstrates SNV-only and frameshift-enabled analyses, standalone preprocessing, summary-statistics meta-analysis, alternative clustering methods, and synonymous QC. The allele-level recurrence example requires the additional synonymous mutation-rate count table. If that file is unavailable, omit the recurrence step. Outputs are written to `example/results/`. See [example/README.md](example/README.md) for details.
+
+## ASCEND-Diag
+
+ASCEND-Diag estimates the diagnostic causal probability of an observed *de novo* variant for a specified phenotype. For pLoF variants (including candidate frameshift indels), it uses the gene-level burden and corresponding mutation expectation. For missense variants, it integrates gene-level enrichment, mutation-rate-transformed pathogenicity scores, and fitted Beta hyperpriors.
+
+The [diag/](diag/) directory contains `ASCEND_Diag.py` and matched, gzip-compressed reference cohort variant tables and gene-level results for NDD, ASD, CHD and DEE. It uses the same Python dependencies as ASCEND.
+
+For example, from the repository root, annotate a table of variants from an independent proband using the NDD reference cohort:
+
+```bash
+python diag/ASCEND_Diag.py \
+    --muttargs target_variants.tsv.gz \
+    --ref-variants diag/NDD_ref_var_info.txt.gz \
+    --ref-sumstats diag/NDD_ref_sum_stats.txt.gz \
+    --output target_variants_NDD_DCP.tsv.gz \
+    --colname NDD --target-count 1 \
+    --p-d 0.01 --p-null 0.3 --no-precompute
+```
+
+The target variants must be annotated using the ASCEND annotation conventions. The prevalence and pLoF misannotation parameters shown above are example settings. See [diag/README.md](diag/README.md) for input specifications, model parameters, in-cohort inference, output formats and further examples.
+
+## Reproducibility
+
+Scripts used to reproduce the analyses presented in the manuscript are provided in the [reproducibility/](reproducibility/) directory, which has its own README and is separate from the ASCEND software package.
 
 ## Data availability
 
-The existing ASCEND Zenodo record contains:
+The [ASCEND Zenodo deposit][zenodo] contains:
 
-- `ASCEND_data_dir.zip`: reference files for the previous release;
+- `ASCEND_data_dir.zip`: reference files required to run ASCEND;
 - `GeneInfo.tsv.gz`: precomputed gene-level annotations and ASCEND association statistics;
-- `var_diag_probs.txt.gz`: precomputed ASCEND-Diag diagnostic probabilities for coding variants;
-- file-specific README files describing these tables.
+- `GeneInfo_README.txt`: description of the gene-level table;
+- `var_diag_probs.txt.gz`: precomputed ASCEND-Diag diagnostic causal probabilities for coding SNVs;
+- `var_diag_probs_README.txt`: description of the variant-level table.
 
-Zenodo DOI: https://doi.org/10.5281/zenodo.21249781
+An interactive browser for exploring ASCEND association statistics and ASCEND-Diag diagnostic causal probabilities is available at <https://genetics.bwh.harvard.edu/ascend-diag/>.
 
 ## License and contact
 
 ASCEND is distributed under the [MIT License](LICENSE). For questions, bug reports or feature requests, please use the [GitHub Issues](https://github.com/hms-dbmi/ASCEND/issues) page.
+
+<!-- Replace the link below with the revised version-specific DOI (or the concept DOI) once confirmed. -->
+[zenodo]: https://zenodo.org/records/24671071
