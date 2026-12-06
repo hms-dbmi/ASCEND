@@ -1,6 +1,6 @@
 # ASCEND example
 
-This directory contains two small example VCF-like files, `test_vars1.vcf.gz` and `test_vars2.vcf.gz`, each containing 1,000 randomly selected variants, including indels. They are intended to illustrate the ASCEND gene-level association and summary-statistics meta-analysis workflows, rather than to represent real disease cohorts or reproduce the results described in the manuscript.
+This directory contains two small example VCF-like files, `test_vars1.vcf.gz` and `test_vars2.vcf.gz`, each containing 1,000 randomly selected variants, including indels.
 
 ## Running the example
 
