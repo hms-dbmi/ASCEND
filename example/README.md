@@ -1,6 +1,6 @@
 # ASCEND example
 
-This directory contains two small example VCF-like files, `test_vars1.vcf.gz` and `test_vars2.vcf.gz`, each containing 1,000 randomly selected variants, including indels.
+This directory contains two small example VCF-like files, `test_vars1.vcf.gz` and `test_vars2.vcf.gz`, each containing 1,000 randomly selected variants
 
 ## Running the example
 
